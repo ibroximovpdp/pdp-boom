@@ -1,0 +1,41 @@
+# --- Secrets ---------------------------------------------------------------
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# --- Database / runtime data ----------------------------------------------
+data/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.db
+
+# --- Dependencies ----------------------------------------------------------
+node_modules/
+.npm/
+.pnpm-store/
+
+# --- Logs ------------------------------------------------------------------
+logs/
+*.log
+npm-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# --- Editors / OS ----------------------------------------------------------
+.vscode/*
+!.vscode/settings.json.example
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# --- Build / cache ---------------------------------------------------------
+dist/
+.cache/
+coverage/
+tmp/

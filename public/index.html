@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#35C982" />
+  <meta name="description" content="PDP BOOM - PDP University talabalari uchun hazilomuz strategiya o'yini. Virtual PDP Coins, haqiqiy pul ishtirok etmaydi. Muallif: Abdumalik Ibroximov." />
+  <meta name="color-scheme" content="light" />
+  <!-- Optional: point the UI at a backend on another origin, e.g.
+       content="http://127.0.0.1:4321". Leave empty for the normal setup where
+       this backend also serves the page (recommended). -->
+  <meta name="pdp-api-base" content="" />
+  <title>PDP BOOM — Abdumalik Ibroximov</title>
+  <link rel="icon" type="image/jpeg" href="assets/favicon.jpg" />
+  <link rel="apple-touch-icon" href="assets/logo-180.jpg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ============================== loading screen ============================ -->
+  <div id="loader" class="loader" role="status" aria-live="polite">
+    <div class="loader__glow" aria-hidden="true"></div>
+    <div class="loader__card">
+      <img class="loader__logo" src="assets/logo.jpg" alt="PDP BOOM logo" width="132" height="132" />
+      <h1 class="loader__title">PDP&nbsp;BOOM</h1>
+      <p class="loader__sub">Your campus. Your strategy. Your boom.</p>
+      <div class="loader__bar"><span></span></div>
+      <p class="loader__hint" id="loaderHint">Yuklanmoqda…</p>
+    </div>
+  </div>
+
+  <!-- ================================== app ================================== -->
+  <div id="app" class="app" hidden>
+    <a class="skip-link" href="#view" data-i18n="a11y.skip">Asosiy mazmunga o‘tish</a>
+
+    <header class="nav" id="nav">
+      <div class="nav__inner">
+        <a class="brand" href="#/dashboard" aria-label="PDP BOOM">
+          <img class="brand__logo" src="assets/logo.jpg" alt="" width="42" height="42" />
+          <span class="brand__text">
+            <strong>PDP BOOM</strong>
+            <small data-i18n="brand.tagline">Your campus. Your strategy. Your boom.</small>
+          </span>
+        </a>
+
+        <nav class="nav__links" id="navLinks" aria-label="Main">
+          <a href="#/dashboard" data-route="dashboard" data-i18n="nav.dashboard">Boshqaruv</a>
+          <a href="#/game" data-route="game" data-i18n="nav.play">O‘yin</a>
+          <a href="#/wallet" data-route="wallet" data-i18n="nav.wallet">Hamyon</a>
+          <a href="#/transactions" data-route="transactions" data-i18n="nav.transactions">Tranzaksiyalar</a>
+          <a href="#/history" data-route="history" data-i18n="nav.history">O‘yin tarixi</a>
+          <a href="#/leaderboard" data-route="leaderboard" data-i18n="nav.leaderboard">Reyting</a>
+          <a href="#/achievements" data-route="achievements" data-i18n="nav.achievements">Yutuqlar</a>
+          <a href="#/stats" data-route="stats" data-i18n="nav.stats">Statistika</a>
+          <a href="#/help" data-route="help" data-i18n="nav.help">Qoidalar</a>
+          <a href="#/settings" data-route="settings" data-i18n="nav.settings">Sozlamalar</a>
+        </nav>
+
+        <div class="nav__actions">
+          <button class="chip chip--balance" id="balanceChip" type="button" title="PDP Coin balance" aria-label="PDP Coin balance">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 9.4h6M9 12.2h6M12.8 8.2v7.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span class="chip__value" id="balanceValue">0</span>
+          </button>
+
+          <button class="icon-btn" id="soundToggle" type="button" aria-pressed="false" data-i18n-title="set.sound" title="Sound">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5h3l4-3.2v11.4L8 14.5H5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path class="sound-wave" d="M15.4 9.2a4 4 0 0 1 0 5.6M17.8 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="sound-off" d="M15.5 9.5l4 5m0-5l-4 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+
+          <button class="icon-btn" id="aiToggle" type="button" data-i18n-title="ai.title" title="AI assistant">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l1.9 4.2 4.5.5-3.4 3 1 4.4-4-2.3-4 2.3 1-4.4-3.4-3 4.5-.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </button>
+
+          <label class="lang">
+            <span class="sr-only" data-i18n="common.language">Til</span>
+            <select id="langSelect" aria-label="Language">
+              <option value="uz">O‘zbekcha</option>
+              <option value="ru">Русский</option>
+            </select>
+          </label>
+
+          <button class="icon-btn nav__burger" id="burger" type="button" aria-expanded="false" aria-controls="mobileMenu" data-i18n-title="nav.menu" title="Menu">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu" hidden></div>
+    </header>
+
+    <main class="main" id="view" tabindex="-1"></main>
+
+    <footer class="footer">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <img src="assets/logo.jpg" alt="PDP BOOM" width="44" height="44" />
+          <div>
+            <strong>PDP BOOM</strong>
+            <p data-i18n="footer.creator">Muallif: Abdumalik Ibroximov</p>
+          </div>
+        </div>
+        <p class="footer__note" data-i18n="footer.disclaimer">PDP BOOM — norasmiy talaba ko‘ngilxushlik loyihasi. PDP Coinlar virtual o‘yin ballari: haqiqiy pul, to‘lov yoki qimor o‘yini ishtirok etmaydi.</p>
+        <div class="footer__links">
+          <a href="#/help" data-i18n="nav.help">Qoidalar</a>
+          <a href="#/settings" data-i18n="nav.settings">Sozlamalar</a>
+          <span class="footer__version">v1.0.0</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ============================== ai assistant ============================= -->
+  <aside class="drawer" id="aiDrawer" aria-hidden="true" aria-labelledby="aiDrawerTitle">
+    <header class="drawer__head">
+      <div>
+        <h2 id="aiDrawerTitle" data-i18n="ai.title">AI Strategiya yordamchisi</h2>
+        <p class="drawer__sub" id="aiSourceBadge" data-i18n="ai.subtitle">Groq asosida. Bomba joylashuvini bilmaydi.</p>
+      </div>
+      <button class="icon-btn" id="aiClose" type="button" data-i18n-title="common.close" title="Close">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+    <div class="drawer__body" id="aiMessages"></div>
+    <div class="drawer__quick" id="aiQuick"></div>
+    <form class="drawer__foot" id="aiForm">
+      <input id="aiInput" type="text" autocomplete="off" data-i18n-ph="ai.placeholder" placeholder="Savolingizni yozing…" maxlength="300" />
+      <button class="btn btn--primary btn--icon" type="submit" id="aiSend" aria-label="Send">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12l15-7-6.2 15-2.1-6.1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      </button>
+    </form>
+  </aside>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+  <div class="modal-root" id="modalRoot"></div>
+  <div class="sr-only" id="liveRegion" aria-live="polite"></div>
+
+  <noscript>
+    <p style="padding:24px;font:600 16px system-ui">PDP BOOM uchun JavaScript kerak. Iltimos, brauzerda JavaScriptni yoqing.</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="ui.js"></script>
+  <script src="views.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

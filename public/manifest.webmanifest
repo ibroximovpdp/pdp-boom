@@ -1,0 +1,15 @@
+{
+  "name": "PDP BOOM",
+  "short_name": "PDP BOOM",
+  "description": "PDP BOOM - a humorous Mines-style strategy game with fictional PDP Coins for PDP University students. Created by Abdumalik Ibroximov.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F8FFFB",
+  "theme_color": "#35C982",
+  "lang": "uz",
+  "icons": [
+    { "src": "assets/logo-180.jpg", "sizes": "180x180", "type": "image/jpeg", "purpose": "any" },
+    { "src": "assets/logo.jpg", "sizes": "1254x1254", "type": "image/jpeg", "purpose": "any" }
+  ]
+}

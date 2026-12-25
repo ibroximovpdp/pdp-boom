@@ -1,0 +1,19 @@
+{
+  // Copy this file to .vscode/settings.json to get the recommended setup.
+  "files.eol": "\n",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "editor.tabSize": 2,
+  "editor.formatOnSave": false,
+  "editor.rulers": [100],
+  "files.exclude": {
+    "**/node_modules": true,
+    "**/data": true
+  },
+  "search.exclude": {
+    "**/docs/screenshots": true,
+    "**/data": true
+  },
+  "emmet.includeLanguages": { "javascript": "javascriptreact" },
+  "extensions.recommendations": []
+}
